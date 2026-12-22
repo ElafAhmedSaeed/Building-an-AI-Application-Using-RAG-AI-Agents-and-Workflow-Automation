@@ -1,0 +1,4 @@
+﻿Chunk size,Overlap,Chunks,Provisional accuracy (%),Manual Retrieval Accuracy (%)
+300,100,16,100.0,
+500,100,8,100.0,
+800,100,8,100.0,

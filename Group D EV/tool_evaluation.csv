@@ -1,0 +1,4 @@
+﻿No.,Expected tool,Model selected expected tool (observed),Python execution success (observed),Actual arguments,Actual results,Selected (manual),Arguments (manual),Executed (manual),Used (manual),Result
+7,calculator,True,True,"[{""expression"": ""8 * 3""}]",[24],True,True,True,True,Pass
+8,unit_converter,True,True,"[{""from_unit"": ""V"", ""to_unit"": ""mV"", ""value"": 24}]","[{""value"": 24000.0, ""unit"": ""mV""}]",True,True,True,True,Pass
+9,keyword_counter,True,True,"[{""keyword"": ""sensor""}]","[{""keyword"": ""sensor"", ""count"": 3, ""scope"": ""whole cleaned document""}]",True,True,True,True,Pass

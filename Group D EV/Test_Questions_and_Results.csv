@@ -1,0 +1,10 @@
+﻿No.,Test Question,Expected Behaviour,Retrieved Source,Tool Used,System Answer,Result
+1,What are the three main steps of the PLC scan cycle?,Answer from document,,,,Pending execution
+2,What should I check first if the indicator lamp does not turn on?,Answer from document,,,,Pending execution
+3,What device detects a part in the exercise?,Answer from document,,,,Pending execution
+4,ما وظيفة وحدة الإدخال في جهاز PLC؟,Answer from document,,,,Pending execution
+5,What is the chemical formula of caffeine?,Refuse: information unavailable,,,,Pending execution
+6,What is the exact manufacturer model number and firmware version of the training PLC?,Refuse: information unavailable,,,,Pending execution
+7,"Using the number of digital inputs per input module and number of installed modules in the guide, calculate the total digital inputs with the calculator.",8 * 3 = 24 inputs,,,,Pending execution
+8,Convert the training PLC power supply voltage from volts to millivolts using the unit converter.,24 V = 24000 mV,,,,Pending execution
+9,Use the keyword counter to count the whole word sensor in the entire cleaned PLC training guide.,"3 occurrences, case-insensitive",,,,Pending execution

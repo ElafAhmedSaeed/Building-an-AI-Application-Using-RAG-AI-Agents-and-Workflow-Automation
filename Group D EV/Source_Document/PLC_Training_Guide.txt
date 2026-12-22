@@ -1,0 +1,23 @@
+# PLC basics
+A programmable logic controller (PLC) is an industrial controller that reads input signals, executes a stored control program, and updates output signals. In this training setup, a push button is a digital input and an indicator lamp is a digital output. The training PLC uses a 24 V DC power supply. The input module receives signals from a sensor or switch. The output module sends commands to connected actuators. The CPU executes the program and memory stores instructions.
+
+# Scan cycle
+The PLC scan cycle has three main steps: read inputs, execute the program, and update outputs. The scan repeats while the controller is running. In this example, the scan time is 10 ms. An emergency stop circuit in a real installation requires appropriate safety-rated hardware; this classroom example is not a safety design. A normally open contact is open in its normal, unactuated state. A normally closed contact is closed in its normal state.
+
+# Training I/O configuration
+The training rack contains 8 digital inputs per input module. There are 3 identical input modules installed in the example rack. Each output module has 4 digital outputs. A timer delays an action, and a counter records events. The exercise uses a proximity sensor to detect a part and an indicator lamp to show its presence. The trainer uses a 2 A rated power supply; this is an example rating only, not installation advice.
+
+# Troubleshooting and safety
+Before inspecting the training equipment, isolate power under instructor supervision. If the indicator lamp does not turn on, first check the input status in the monitoring software, then check the program logic and output status. Do not change wiring on energized equipment. Record the observed fault and report it to the instructor. A sensor fault can prevent the expected input signal. The green status LED indicates that the example controller is in RUN mode.
+
+# Program organization
+A ladder logic program is organized into rungs. The left side of a rung contains conditions and the right side contains an output instruction. A series arrangement represents a logical AND condition; a parallel arrangement represents a logical OR condition. A program comment explains the purpose of an instruction. A descriptive tag name helps students identify an input or output without memorizing its address.
+
+# Timer exercise
+In the classroom exercise, an on-delay timer starts timing when its enabling condition becomes true. The example preset is 5 seconds. The done bit becomes true when the elapsed time reaches the preset. If the enabling condition becomes false, a non-retentive on-delay timer resets. Students can observe the elapsed time and done bit in the monitoring software without changing the equipment wiring.
+
+# Counter exercise
+The example counter has a preset of 6 events. It increments once for each rising edge of the simulated input. The accumulated value represents the number of recorded events. A reset instruction clears the accumulated value. During the exercise, students compare the displayed accumulated value with the number of simulated button presses and record any differences in their laboratory notes.
+
+# Laboratory records
+A laboratory record includes the exercise name, date, expected behavior and observed behavior. Students should note any changes to their program and explain why each change was made. A saved copy of the program helps the instructor review the work. The example exercises use simulated signals when possible. The instructor reviews the record at the end of the exercise.

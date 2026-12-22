@@ -1,0 +1,11 @@
+digraph G {
+ graph [rankdir=TB, bgcolor="#f8fafc", pad=0.35, nodesep=0.38, ranksep=0.50, fontname="DejaVu Sans", fontsize=22, labelloc=t, label="WEEK 14  |  PLC RAG ASSISTANT\nArchitecture and data flow"];
+ node [shape=box, style="rounded,filled", fillcolor=white, color="#94a3b8", fontcolor="#172b4d", fontname="DejaVu Sans", fontsize=12, margin="0.23,0.13"];
+ edge [color="#526a87", fontname="DejaVu Sans", fontsize=10, arrowsize=0.7];
+ subgraph cluster_ingest { label="DOCUMENT INGESTION"; color="#b8c9db"; style="rounded"; fontname="DejaVu Sans";
+ D [label="One PDF / TXT document"]; L [label="Document loader"]; X [label="Text extractor + cleaning"]; C [label="Chunking + metadata\n500 chars / 100 overlap"]; E [label="Multilingual embedding model\nNormalized vectors"]; V [label="FAISS vector store\nIndex + metadata mapping", fillcolor="#dcecff"]; D->L->X->C->E->V; }
+ subgraph cluster_query { label="QUESTION WORKFLOW"; color="#b8c9db"; style="rounded"; fontname="DejaVu Sans";
+ Q [label="User question / Gradio UI", fillcolor="#dcecff"]; R [label="Retriever\nTop-k cosine similarity"]; T [shape=diamond, label="Score >=\nthreshold?", fillcolor="#fff4d8"]; P [label="Grounded prompt\nQuestion + retrieved chunks"]; A [label="Gemini LLM + agent decision", fillcolor="#dcecff"]; B [label="Python tools\nCalculator | Unit converter\nKeyword counter", fillcolor="#e3f5ea"]; F [label="Refusal\nNo LLM call if score is low"]; S [label="Citation and quote validation\nFinal answer + used sources", fillcolor="#e3f5ea"]; W [label="Save results.csv\nand tool_log.csv"]; Q->R->T; T->P [label="yes"]; T->F [label="no"]; P->A; A->B [label="1. propose"]; B->A [label="2. execute / 3. return", constraint=false]; A->S [label="final response"]; F->W; S->W; }
+ V->R [label="vectors + metadata"]; Q->E [label="query embedding", style=dashed, constraint=false]; E->R [label="query vector", style=dashed, constraint=false];
+ {rank=same; D;Q;} {rank=same; V;R;} {rank=same; A;B;}
+}
